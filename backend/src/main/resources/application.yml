@@ -4,7 +4,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5400/renova_gestion}
     username: ${DB_USERNAME:postgres}
-    password: ${}
+    password: ${DB_PASSWORD:}
   jpa:
     open-in-view: false
     hibernate:
