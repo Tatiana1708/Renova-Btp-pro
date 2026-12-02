@@ -1,0 +1,40 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / frontend (Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.next/
+frontend/out/
+frontend/.vite/
+frontend/npm-debug.log*
+
+# Environnements et secrets
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+.env
+.env.local
+.env.*.local
+
+# Stockage local des pieces jointes
+backend/storage/
+
+# Sauvegardes de base de donnees
+*.dump
+*.sql.gz
+/ma_base.dump
+/ma_base.sql
+
+# Systeme / editeurs
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.log
+
+# Cache npm local du projet
+frontend/.npm-cache/
