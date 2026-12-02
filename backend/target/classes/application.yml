@@ -23,7 +23,7 @@ spring:
       write-dates-as-timestamps: false
 
 server:
-  port: ${SERVER_PORT:8086}
+  port: ${SERVER_PORT:8082}
   compression:
     enabled: true
   error:
@@ -36,7 +36,7 @@ app:
     secret: ${JWT_SECRET:renova-gestion-dev-secret-key-change-me-2026-ok}
     ttl-minutes: ${JWT_TTL_MINUTES:720}
   cors:
-    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5174,http://127.0.0.1:5174}
   seed-demo-data: ${SEED_DEMO_DATA:true}
   bootstrap:
     admin-email: ${ADMIN_EMAIL:admin@renova-btp.com}

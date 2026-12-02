@@ -40,7 +40,7 @@ export function Icone({ nom, taille = 18 }) {
 const SECTIONS = [
   {
     titre: "Pilotage",
-    liens: [{ to: "/", label: "Tableau de bord", icone: "tableau", end: true }],
+    liens: [{ to: "/tableau-de-bord", label: "Tableau de bord", icone: "tableau", end: true }],
   },
   {
     titre: "Commercial",
@@ -86,25 +86,37 @@ export default function Layout() {
   };
 
   return (
-    <div className="app">
+    <div className={`app ${menuOuvert ? "menu-ouvert" : ""}`}>
       <button
         type="button"
         className="menu-toggle"
         onClick={() => setMenuOuvert((valeur) => !valeur)}
         aria-label={menuOuvert ? "Fermer le menu" : "Ouvrir le menu"}
+        aria-expanded={menuOuvert}
+        aria-controls="menu-principal"
       >
         <Icone nom={menuOuvert ? "fermer" : "menu"} taille={22} />
       </button>
 
       {menuOuvert && <div className="scrim" onClick={() => setMenuOuvert(false)} />}
 
-      <aside className={`sidebar ${menuOuvert ? "open" : ""}`}>
-        <div className="brand">
-          <img className="brand-logo" src="/logo-renova.png" alt="RENOVA CONSULTING BTP" />
-          <span>
-            <strong>RENOVA</strong>
-            <small>Gestion Pro</small>
-          </span>
+      <aside id="menu-principal" className={`sidebar ${menuOuvert ? "open" : ""}`}>
+        <div className="sidebar-tete">
+          <div className="brand">
+            <img className="brand-logo" src="/logo-renova.png" alt="RENOVA CONSULTING BTP" />
+            <span>
+              <strong>RENOVA</strong>
+              <small>Gestion Pro</small>
+            </span>
+          </div>
+          <button
+            type="button"
+            className="sidebar-fermer"
+            onClick={() => setMenuOuvert(false)}
+            aria-label="Fermer le menu"
+          >
+            <Icone nom="fermer" taille={18} />
+          </button>
         </div>
 
         <nav>

@@ -77,7 +77,8 @@ export function query(params = {}) {
   return texte ? `?${texte}` : "";
 }
 
-export async function downloadFile(path, fallbackName) {
+/** Recupere un fichier protege (PDF, CSV) en memoire, sans le telecharger. */
+export async function fetchFile(path) {
   const response = await fetch(BASE + path, { headers: headers(false) });
   if (!response.ok) {
     throw await toError(response);
@@ -85,7 +86,10 @@ export async function downloadFile(path, fallbackName) {
   const blob = await response.blob();
   const disposition = response.headers.get("Content-Disposition") || "";
   const match = disposition.match(/filename="?([^";]+)"?/i);
-  const nom = match ? match[1] : fallbackName || "export";
+  return { blob, nom: match ? match[1] : null };
+}
+
+export function saveBlob(blob, nom) {
   const url = URL.createObjectURL(blob);
   const lien = document.createElement("a");
   lien.href = url;
@@ -94,4 +98,9 @@ export async function downloadFile(path, fallbackName) {
   lien.click();
   lien.remove();
   URL.revokeObjectURL(url);
+}
+
+export async function downloadFile(path, fallbackName) {
+  const { blob, nom } = await fetchFile(path);
+  saveBlob(blob, nom || fallbackName || "export");
 }

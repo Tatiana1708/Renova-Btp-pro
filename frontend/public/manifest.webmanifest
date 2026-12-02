@@ -3,7 +3,7 @@
   "short_name": "RENOVA",
   "description": "Gestion commerciale, stock et tresorerie de RENOVA CONSULTING BTP",
   "lang": "fr",
-  "start_url": "/",
+  "start_url": "/tableau-de-bord",
   "display": "standalone",
   "background_color": "#f5f3ee",
   "theme_color": "#0a1373",

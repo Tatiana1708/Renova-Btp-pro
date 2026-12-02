@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Alert, Field } from "../components/ui.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
@@ -12,7 +12,7 @@ export default function Login() {
   const [envoi, setEnvoi] = useState(false);
 
   if (utilisateur) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/tableau-de-bord" replace />;
   }
 
   const soumettre = async (event) => {
@@ -21,7 +21,7 @@ export default function Login() {
     setEnvoi(true);
     try {
       await connecter(email.trim(), motDePasse);
-      navigate("/", { replace: true });
+      navigate("/tableau-de-bord", { replace: true });
     } catch (e) {
       setErreur(e.message);
     } finally {
@@ -51,6 +51,9 @@ export default function Login() {
       </div>
 
       <div className="auth-formulaire">
+        <Link className="auth-retour" to="/">
+          ← Retour au site
+        </Link>
         <form className="auth-carte" onSubmit={soumettre}>
           <div className="brand brand-auth">
             <img className="brand-logo" src="/logo-renova.png" alt="" />

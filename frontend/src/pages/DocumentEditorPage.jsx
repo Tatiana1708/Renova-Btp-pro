@@ -525,7 +525,7 @@ export default function DocumentEditorPage() {
       </Card>
 
       <div className="barre-actions">
-        <Link className="btn btn-ghost" to="/">
+        <Link className="btn btn-ghost" to="/tableau-de-bord">
           Annuler
         </Link>
         <button

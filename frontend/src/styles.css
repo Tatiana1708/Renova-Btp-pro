@@ -136,13 +136,25 @@ textarea {
   z-index: 40;
 }
 
+.sidebar-tete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.35rem 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 1rem;
+}
+
 .brand {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  padding: 0 0.35rem 1.15rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  margin-bottom: 1rem;
+  min-width: 0;
+}
+
+.sidebar-fermer {
+  display: none;
 }
 
 .brand-logo {
@@ -279,12 +291,29 @@ textarea {
   z-index: 60;
   width: 42px;
   height: 42px;
+  padding: 0;
   border-radius: 11px;
   border: 1px solid var(--ligne);
   background: var(--surface);
-  display: grid;
+  color: var(--primaire);
   place-items: center;
   box-shadow: var(--ombre);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.menu-toggle:hover {
+  background: var(--primaire-clair);
+  border-color: var(--primaire);
+}
+
+.menu-toggle:active {
+  transform: translateY(1px);
+}
+
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--primaire);
+  outline-offset: 2px;
 }
 
 .scrim {
@@ -1103,6 +1132,30 @@ textarea {
   width: min(100%, 760px);
 }
 
+.modal-xl {
+  width: min(100%, 980px);
+}
+
+.pdf-apercu {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.pdf-frame {
+  display: block;
+  width: 100%;
+  height: min(68vh, 720px);
+  min-height: 320px;
+  border: 1px solid var(--ligne);
+  border-radius: 12px;
+  background: var(--fond);
+}
+
+.pdf-apercu-note {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
 @keyframes apparait {
   from {
     opacity: 0;
@@ -1445,6 +1498,36 @@ textarea {
     display: grid;
   }
 
+  .app.menu-ouvert .menu-toggle {
+    display: none;
+  }
+
+  .sidebar-fermer {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin-top: 2px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e8efec;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .sidebar-fermer:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .sidebar-fermer:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
   .sidebar {
     position: fixed;
     inset: 0 auto 0 0;
@@ -1462,7 +1545,7 @@ textarea {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(8, 24, 21, 0.35);
+    background: rgba(3, 4, 63, 0.45);
     z-index: 35;
   }
 

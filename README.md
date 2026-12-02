@@ -48,7 +48,8 @@ npm install
 npm run dev
 ```
 
-Ouvrir <http://127.0.0.1:5173>. Le proxy Vite relaie `/api` vers `http://127.0.0.1:8081`
+Ouvrir <http://127.0.0.1:5173> : le site public est servi sur `/`, l'espace de gestion sur
+`/tableau-de-bord` (connexion sur `/login`). Le proxy Vite relaie `/api` vers `http://127.0.0.1:8081`
 (modifiable avec `API_URL`).
 
 ## Modules livres

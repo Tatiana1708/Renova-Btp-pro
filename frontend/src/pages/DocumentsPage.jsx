@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, downloadFile, query } from "../api/client.js";
+import { api, query } from "../api/client.js";
+import PdfPreview from "../components/PdfPreview.jsx";
 import {
   Alert,
   Badge,
@@ -32,6 +33,7 @@ export default function DocumentsPage({ type }) {
   const [page, setPage] = useState(0);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
+  const [apercu, setApercu] = useState(null);
 
   const charger = useCallback(async () => {
     setChargement(true);
@@ -58,11 +60,11 @@ export default function DocumentsPage({ type }) {
   return (
     <>
       <PageHeader
-        titre={information.libelle + "s"}
+        titre={information.libellePluriel}
         sousTitre={
           type === "RECU"
             ? "Recus generes automatiquement lors des encaissements."
-            : `Documents ${information.libelle.toLowerCase()}s, statuts et exports PDF.`
+            : `Documents ${information.libellePluriel.toLowerCase()}, statuts et exports PDF.`
         }
         actions={
           peutCreer && (
@@ -172,9 +174,9 @@ export default function DocumentsPage({ type }) {
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm"
-                        onClick={() => downloadFile(`/documents/${doc.id}/pdf`, `${doc.numero || "document"}.pdf`)}
+                        onClick={() => setApercu(doc)}
                       >
-                        PDF
+                        Aperçu PDF
                       </button>
                     </td>
                   </tr>
@@ -186,6 +188,15 @@ export default function DocumentsPage({ type }) {
 
         <Pagination page={donnees.page || 0} totalPages={donnees.totalPages} onChange={setPage} />
       </Card>
+
+      {apercu && (
+        <PdfPreview
+          chemin={`/documents/${apercu.id}/pdf`}
+          titre={`Aperçu ${apercu.numero || "du document"}`}
+          nomFichier={`${apercu.numero || "document"}.pdf`}
+          onClose={() => setApercu(null)}
+        />
+      )}
     </>
   );
 }

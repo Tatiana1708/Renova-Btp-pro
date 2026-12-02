@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, downloadFile } from "../api/client.js";
+import { api } from "../api/client.js";
+import PdfPreview from "../components/PdfPreview.jsx";
 import {
   Alert,
   Badge,
@@ -29,6 +30,7 @@ export default function DocumentDetailPage() {
   const [modaleAnnulation, setModaleAnnulation] = useState(false);
   const [motif, setMotif] = useState("");
   const [traitement, setTraitement] = useState(false);
+  const [apercu, setApercu] = useState(false);
 
   const charger = useCallback(async () => {
     try {
@@ -74,7 +76,7 @@ export default function DocumentDetailPage() {
       <>
         <Alert onClose={() => setErreur("")}>{erreur}</Alert>
         <Empty titre="Document introuvable.">
-          <Link className="btn btn-primary btn-sm" to="/">
+          <Link className="btn btn-primary btn-sm" to="/tableau-de-bord">
             Retour au tableau de bord
           </Link>
         </Empty>
@@ -118,7 +120,7 @@ export default function DocumentDetailPage() {
     if (!window.confirm("Supprimer definitivement ce brouillon ?")) return;
     try {
       await api(`/documents/${id}`, { method: "DELETE" });
-      navigate("/");
+      navigate("/tableau-de-bord");
     } catch (e) {
       setErreur(e.message);
     }
@@ -134,12 +136,8 @@ export default function DocumentDetailPage() {
             <Link className="btn btn-ghost" to={document.type === "RECU" ? "/recus" : `/${typeRoute(document.type)}`}>
               Retour a la liste
             </Link>
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={() => downloadFile(`/documents/${id}/pdf`, `${document.numero || "document"}.pdf`)}
-            >
-              Telecharger le PDF
+            <button type="button" className="btn btn-ghost" onClick={() => setApercu(true)}>
+              Aperçu du PDF
             </button>
           </>
         }
@@ -420,6 +418,15 @@ export default function DocumentDetailPage() {
             </div>
           )}
         </Card>
+      )}
+
+      {apercu && (
+        <PdfPreview
+          chemin={`/documents/${id}/pdf`}
+          titre={`Aperçu ${document.numero || "du document"}`}
+          nomFichier={`${document.numero || "document"}.pdf`}
+          onClose={() => setApercu(false)}
+        />
       )}
 
       {modalePaiement && (

@@ -56,8 +56,8 @@ export const TONS_STATUT = {
 };
 
 export const TYPES_DOCUMENT = {
-  DEVIS: { libelle: "Devis", prefixe: "DEV", typeTiers: "CLIENT" },
-  FACTURE: { libelle: "Facture", prefixe: "FAC", typeTiers: "CLIENT" },
-  RECU: { libelle: "Recu", prefixe: "REC", typeTiers: "CLIENT" },
-  BON_COMMANDE: { libelle: "Bon de commande", prefixe: "BC", typeTiers: "FOURNISSEUR" },
+  DEVIS: { libelle: "Devis", libellePluriel: "Devis", prefixe: "DEV", typeTiers: "CLIENT" },
+  FACTURE: { libelle: "Facture", libellePluriel: "Factures", prefixe: "FAC", typeTiers: "CLIENT" },
+  RECU: { libelle: "Recu", libellePluriel: "Recus", prefixe: "REC", typeTiers: "CLIENT" },
+  BON_COMMANDE: { libelle: "Bon de commande", libellePluriel: "Bons de commande", prefixe: "BC", typeTiers: "FOURNISSEUR" },
 };

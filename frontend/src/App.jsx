@@ -12,6 +12,7 @@ import TresoreriePage from "./pages/TresoreriePage.jsx";
 import ParametresPage from "./pages/ParametresPage.jsx";
 import UtilisateursPage from "./pages/UtilisateursPage.jsx";
 import JournalPage from "./pages/JournalPage.jsx";
+import SitePublic from "./pages/SitePublic.jsx";
 
 function RequireAuth({ children }) {
   const { utilisateur } = useAuth();
@@ -20,12 +21,13 @@ function RequireAuth({ children }) {
 
 function RequireAdmin({ children }) {
   const { estAdmin } = useAuth();
-  return estAdmin ? children : <Navigate to="/" replace />;
+  return estAdmin ? children : <Navigate to="/tableau-de-bord" replace />;
 }
 
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<SitePublic />} />
       <Route path="/login" element={<Login />} />
 
       <Route
@@ -35,7 +37,7 @@ export default function App() {
           </RequireAuth>
         }
       >
-        <Route index element={<Dashboard />} />
+        <Route path="/tableau-de-bord" element={<Dashboard />} />
         <Route path="/clients" element={<PartiesPage type="CLIENT" />} />
         <Route path="/fournisseurs" element={<PartiesPage type="FOURNISSEUR" />} />
         <Route path="/articles" element={<ArticlesPage />} />
@@ -64,8 +66,9 @@ export default function App() {
             </RequireAdmin>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
