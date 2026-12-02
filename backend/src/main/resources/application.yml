@@ -24,6 +24,7 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+  address: 0.0.0.0
   compression:
     enabled: true
   error:
@@ -36,7 +37,7 @@ app:
     secret: ${JWT_SECRET:renova-gestion-dev-secret-key-change-me-2026-ok}
     ttl-minutes: ${JWT_TTL_MINUTES:720}
   cors:
-    allowed-origins: ${CORS_ORIGINS:http://localhost:5174,http://127.0.0.1:5174}
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5174,http://127.0.0.1:5174, https://renova-btp-pro.onrender.com, }
   seed-demo-data: ${SEED_DEMO_DATA:true}
   bootstrap:
     admin-email: ${ADMIN_EMAIL:admin@renova-btp.com}
