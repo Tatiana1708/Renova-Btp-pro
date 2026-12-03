@@ -22,7 +22,7 @@ docker compose up -d postgres
 Une instance PostgreSQL existante peut aussi etre utilisee via `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`.
 Le schema est cree par Flyway au premier demarrage.
 
-### 2. Backend (port 8081)
+### 2. Backend (port 8080)
 
 ```bash
 cd backend
@@ -32,7 +32,7 @@ mvn spring-boot:run
 | Variable | Defaut | Role |
 | --- | --- | --- |
 | `DB_URL` | `jdbc:postgresql://127.0.0.1:5433/renova_gestion` | Connexion PostgreSQL |
-| `SERVER_PORT` | `8081` | Port de l'API |
+| `SERVER_PORT` | `8080` | Port de l'API |
 | `JWT_SECRET` | secret de developpement | Signature des jetons (32 caracteres min.) |
 | `JWT_TTL_MINUTES` | `720` | Duree de session |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Origines autorisees |
@@ -49,7 +49,7 @@ npm run dev
 ```
 
 Ouvrir <http://127.0.0.1:5173> : le site public est servi sur `/`, l'espace de gestion sur
-`/tableau-de-bord` (connexion sur `/login`). Le proxy Vite relaie `/api` vers `http://127.0.0.1:8081`
+`/tableau-de-bord` (connexion sur `/login`). Le proxy Vite relaie `/api` vers `http://127.0.0.1:8080`
 (modifiable avec `API_URL`).
 
 ## Modules livres
